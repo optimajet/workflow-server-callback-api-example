@@ -11,6 +11,28 @@ More details on the [workflowserver.io](https://workflowserver.io/documentation/
 - **ActionProvider, ConditionProvider, IdentityProvider** – a sample of the implementation of API functions.
 - **VacationRequest** is a schema that implements this API.
 
+## Run with Docker
+
+From the repository root, build and start the API with Docker Compose.
+
+```sh
+docker compose up --build --detach
+```
+
+Open the [Swagger UI](http://localhost:5001/swagger/index.html).
+
+To build only the image, run this from the repository root.
+
+```sh
+docker build --file docker-files/Dockerfile --tag wfs-callback-api .
+```
+
+From `docker-files`, use `..` as the build context so Docker can copy `WorkflowServer.CallbackApi/`.
+
+```sh
+docker build --file Dockerfile --tag wfs-callback-api ..
+```
+
 ## How to start
 
 - Download, deploy and start WorkflowServer. More details on the [workflowserver.io](https://workflowserver.io/documentation/how-to-launch)
